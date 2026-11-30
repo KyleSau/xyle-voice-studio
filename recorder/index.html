@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voice Studio</title>
+<style>
+  :root {
+    --bg: #101114;
+    --panel: #181a1f;
+    --panel-2: #20232a;
+    --line: #2c3039;
+    --text: #e8e9ec;
+    --muted: #8b909c;
+    --accent: #6ea8fe;
+    --rec: #ff4d4f;
+    --ok: #3ccf91;
+    --warn: #f5b84b;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 24px 16px 48px; }
+  header { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  h1 { font-size: 22px; margin: 0; letter-spacing: -0.01em; }
+  .stats { color: var(--muted); font-variant-numeric: tabular-nums; }
+  .stats b { color: var(--text); font-weight: 600; }
+  .progress { position: relative; height: 8px; background: var(--panel-2); border-radius: 99px; margin: 14px 0 22px; overflow: hidden; }
+  .progress > div { height: 100%; width: 0; background: var(--accent); border-radius: 99px; transition: width .3s; }
+  .progress .mark { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--muted); opacity: .6; }
+
+  .grid { display: grid; grid-template-columns: 1fr 300px; gap: 20px; }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+
+  .mic-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 18px; }
+  select, button { font: inherit; color: var(--text); background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; }
+  select { flex: 1; min-width: 200px; }
+  button { cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+  button:hover:not(:disabled) { border-color: var(--muted); }
+  button:disabled { opacity: .4; cursor: default; }
+  kbd { font: 12px ui-monospace, Consolas, monospace; color: var(--muted); border: 1px solid var(--line); border-radius: 5px; padding: 0 5px; }
+
+  .meter { flex: 1 1 100%; height: 10px; background: var(--panel-2); border-radius: 99px; overflow: hidden; position: relative; }
+  .meter > div { height: 100%; width: 0; background: var(--ok); transition: width .05s; }
+  .meter-label { font-size: 12px; color: var(--muted); }
+
+  .card { position: relative; border-radius: var(--radius); background: var(--panel-2); border: 2px solid transparent; padding: 28px 28px 22px; min-height: 230px; display: flex; flex-direction: column; transition: border-color .15s; }
+  .card.recording { border-color: var(--rec); }
+  .counter { color: var(--muted); font-size: 13px; display: flex; justify-content: space-between; gap: 10px; }
+  .prompt { font-size: clamp(22px, 3.2vw, 32px); line-height: 1.35; margin: 18px 0; flex: 1; letter-spacing: -0.005em; }
+  .status { font-size: 14px; color: var(--muted); display: flex; align-items: center; gap: 8px; min-height: 22px; }
+  .status.ok { color: var(--ok); }
+  .status.rec { color: var(--rec); }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--rec); animation: pulse 1s infinite; }
+  @keyframes pulse { 50% { opacity: .25; } }
+
+  .controls { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+  .controls .record { background: var(--rec); border-color: var(--rec); color: #fff; font-weight: 600; padding: 10px 20px; }
+  .controls .record kbd { color: #fff; border-color: rgba(255,255,255,.5); }
+  .controls .spacer { flex: 1; }
+
+  .msg { margin-top: 14px; padding: 12px 14px; border-radius: 10px; font-size: 14px; display: none; }
+  .msg.show { display: block; }
+  .msg.warn { background: rgba(245,184,75,.12); border: 1px solid rgba(245,184,75,.4); color: var(--warn); }
+  .msg.err { background: rgba(255,77,79,.12); border: 1px solid rgba(255,77,79,.4); color: #ff8a8b; }
+  .msg.info { background: rgba(110,168,254,.12); border: 1px solid rgba(110,168,254,.4); color: var(--accent); }
+  .micwarn { margin: -6px 0 16px; padding: 10px 14px; border-radius: 10px; font-size: 14px;
+             background: rgba(255,77,79,.12); border: 1px solid rgba(255,77,79,.45); color: #ff9d9e; }
+
+  .enable { text-align: center; padding: 40px 20px; }
+  .enable button { background: var(--accent); border-color: var(--accent); color: #0b1220; font-weight: 600; padding: 12px 22px; }
+
+  aside h2 { font-size: 14px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 10px; }
+  aside ul { margin: 0 0 18px; padding-left: 18px; color: var(--muted); }
+  aside li { margin-bottom: 6px; }
+  aside li b { color: var(--text); font-weight: 600; }
+  .style { display: flex; align-items: center; gap: 12px; margin-top: 14px; }
+  .style .emoji { font-size: 34px; line-height: 1; }
+  .style .label { font-weight: 650; font-size: 17px; }
+  .style .direction { color: var(--muted); font-size: 14px; }
+  .card.free .prompt { font-style: italic; }
+  #guide[hidden] { display: none; }  /* the button styles would otherwise override [hidden] */
+  .notes { color: var(--muted); font-size: 15px; letter-spacing: .04em; margin: -10px 0 14px; font-variant-numeric: tabular-nums; }
+  .notes b { color: var(--text); font-weight: 600; }
+  .card.free .prompt::before { content: "Talk about: "; font-style: normal; color: var(--muted); font-size: .7em; display: block; margin-bottom: 4px; }
+  #timer.long { color: var(--warn); }
+  #timer.over { color: var(--rec); font-weight: 600; }
+  .sections { display: flex; flex-direction: column; gap: 2px; max-height: 52vh; overflow-y: auto; margin: 0 -8px; }
+  .sec { display: grid; grid-template-columns: 26px 1fr auto; align-items: center; gap: 2px 8px; padding: 6px 8px;
+         border-radius: 8px; cursor: pointer; font-size: 13.5px; }
+  .sec:hover { background: var(--panel-2); }
+  .sec.cur { background: var(--panel-2); outline: 1px solid var(--accent); }
+  .sec .e { font-size: 16px; text-align: center; }
+  .sec .n { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 12px; }
+  .sec .bar { grid-column: 2 / 4; height: 3px; background: var(--line); border-radius: 99px; overflow: hidden; }
+  .sec .bar > div { height: 100%; background: var(--ok); }
+  .sec.done .n { color: var(--ok); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Voice Studio</h1>
+    <div class="stats"><b id="mins">0.0</b> min recorded &middot; <b id="clips">0</b> lines &middot; <b id="session">0.0</b> min this session &middot; goal 60 min<span id="singStats" hidden> &middot; 🎤 <b id="singMins">0.0</b> min singing</span></div>
+  </header>
+  <div class="progress" title="Marks at 30 and 60 minutes. 60 is the goal; more variety beats more of the same.">
+    <div id="bar"></div>
+    <span class="mark" style="left:33.3%"></span><span class="mark" style="left:66.7%"></span>
+  </div>
+
+  <div class="grid">
+    <main class="panel">
+      <div id="enable" class="enable">
+        <p>Use a quiet room and keep the same mic and distance for every take.</p>
+        <button id="enableBtn">Enable microphone</button>
+      </div>
+
+      <div id="studio" hidden>
+        <div class="mic-row">
+          <select id="mic"></select>
+          <span class="meter-label" id="peak">-∞ dB</span>
+          <div class="meter"><div id="level"></div></div>
+        </div>
+        <div class="micwarn" id="micwarn" hidden></div>
+
+        <div class="card" id="card">
+          <div class="counter"><span id="counter">Line 1</span><span id="timer"></span></div>
+          <div class="style"><span class="emoji" id="emoji"></span>
+            <div><div class="label" id="label"></div><div class="direction" id="direction"></div></div></div>
+          <div class="prompt" id="prompt"></div>
+          <div class="notes" id="notes" hidden></div>
+          <div class="status" id="status"></div>
+        </div>
+
+        <div class="controls">
+          <button id="prev" title="Previous line">◀ Prev <kbd>←</kbd></button>
+          <button class="record" id="recBtn">● Record <kbd>Space</kbd></button>
+          <button id="guide" title="Hear the notes to sing" hidden>♪ Guide <kbd>G</kbd></button>
+          <button id="play" title="Play this take">▶ Play <kbd>P</kbd></button>
+          <button id="next" title="Next line">Next ▶ <kbd>→</kbd></button>
+          <span class="spacer"></span>
+          <button id="skip" title="Jump to the next line you haven't recorded">Next unrecorded <kbd>N</kbd></button>
+          <button id="del" title="Delete this take">Delete take</button>
+        </div>
+        <div class="msg" id="msg"></div>
+      </div>
+    </main>
+
+    <aside class="panel">
+      <h2>How to record</h2>
+      <ul>
+        <li>Press <b>Space</b> to start, read the line, press <b>Space</b> to stop. It saves and moves on automatically.</li>
+        <li>Wait half a beat after pressing Space before you start talking.</li>
+        <li>Talk the way you <b>want</b> the clone to sound. It copies your energy, pace and tone.</li>
+        <li>Follow the label above each line. Emotions at <b>real-life</b> intensity, not acted.</li>
+        <li>A line doesn't sound like you? Say it your way. Small rewording is fine.</li>
+        <li><b>Free talk</b>: don't read, just answer out loud, as long as you like. Long answers are split automatically. Ums and restarts are good.</li>
+        <li><b>Singing</b> (the last sections): press <b>G</b> to hear the notes, then record. Off-key is fine; the singing model just needs your voice across your range. These are kept separate and never change the talking voice.</li>
+        <li>Same mic, same spot, every session. You'll get a reminder to rest every 25 minutes.</li>
+        <li>Aim for peaks around -12 dB. Yellow is fine, red means too loud.</li>
+        <li>Messed up a word? Just press Space again to redo it.</li>
+        <li>Break it into sessions. Your voice changes when you're tired, so stop before it does.</li>
+      </ul>
+      <h2>Sections</h2>
+      <div class="sections" id="sections"></div>
+    </aside>
+  </div>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const DROP_HEAD = 0.2;  // seconds dropped after pressing Space (keyboard noise)
+
+const WORKLET = `
+class Tap extends AudioWorkletProcessor {
+  constructor() { super(); this.buf = new Float32Array(1024); this.n = 0; }
+  process(inputs) {
+    const ch = inputs[0] && inputs[0][0];
+    if (ch) {
+      for (let i = 0; i < ch.length; i++) {
+        this.buf[this.n++] = ch[i];
+        if (this.n === this.buf.length) { this.port.postMessage(this.buf.slice(0)); this.n = 0; }
+      }
+    }
+    return true;
+  }
+}
+registerProcessor('tap', Tap);`;
+
+let prompts = [], sections = [], idx = 0, mainMic = null;
+const LONG_TAKE = 25, MAX_TAKE = 30;    // seconds; scripted lines only (free talk gets split)
+const BREAK_EVERY = 25 * 60 * 1000;     // ms of studio time between rest reminders
+let sessionSeconds = 0, nextBreak = null;
+let ctx = null, stream = null, source = null, tap = null;
+let recording = false, saving = false, chunks = [], recStartedAt = 0, timerHandle = null;
+let peakHold = 0;
+const player = new Audio();
+
+// ---------- state ----------
+async function loadState(jumpToFirstMissing) {
+  const s = await (await fetch('/api/state')).json();
+  prompts = s.prompts;
+  sections = s.sections;
+  mainMic = s.main_mic;
+  checkMic();
+  const mins = s.total_seconds / 60;
+  $('mins').textContent = mins.toFixed(1);
+  $('clips').textContent = s.clips;
+  $('singMins').textContent = (s.sing_seconds / 60).toFixed(1);
+  $('singStats').hidden = !s.sections.some(sec => sec.sing);
+  $('bar').style.width = Math.min(100, mins / 90 * 100) + '%';
+  if (jumpToFirstMissing) {
+    const first = prompts.findIndex(p => p.duration == null);
+    idx = first === -1 ? 0 : first;
+  }
+  idx = Math.min(idx, prompts.length - 1);
+  renderSections();
+  render();
+}
+
+function render() {
+  const p = prompts[idx];
+  if (!p) { $('prompt').textContent = 'No lines found. Add some to the prompts folder.'; return; }
+  const sec = sections[p.section];
+  const inSec = prompts.filter(q => q.section === p.section);
+  $('counter').textContent = `${sec.label || 'Lines'} · ${inSec.indexOf(p) + 1} of ${inSec.length}   ·   overall ${idx + 1} of ${prompts.length}`;
+  $('emoji').textContent = sec.emoji;
+  $('label').textContent = sec.label;
+  $('direction').textContent = sec.direction;
+  $('prompt').textContent = p.text;
+  $('card').classList.toggle('free', sec.free);
+  $('notes').hidden = $('guide').hidden = !p.notes.length;
+  $('notes').innerHTML = p.notes.length ? 'Notes: <b></b>' : '';
+  if (p.notes.length) $('notes').querySelector('b').textContent = p.notes.join('  ');
+  $('guide').disabled = recording;
+  const st = $('status');
+  st.className = 'status';
+  if (recording) {
+    st.className = 'status rec';
+    st.innerHTML = '<span class="dot"></span> Recording… press Space to stop';
+  } else if (saving) {
+    st.textContent = 'Saving…';
+  } else if (p.duration != null) {
+    st.className = 'status ok';
+    st.textContent = `✓ Recorded (${p.duration.toFixed(1)} s). Press Space to redo it.`;
+  } else {
+    st.textContent = 'Not recorded yet';
+  }
+  $('card').classList.toggle('recording', recording);
+  $('recBtn').innerHTML = recording ? '■ Stop <kbd>Space</kbd>' : '● Record <kbd>Space</kbd>';
+  $('play').disabled = p.duration == null || recording;
+  $('del').disabled = p.duration == null || recording;
+  $('prev').disabled = idx === 0 || recording;
+  $('next').disabled = idx >= prompts.length - 1 || recording;
+  document.querySelectorAll('#sections .sec').forEach(el => el.classList.toggle('cur', +el.dataset.i === p.section));
+}
+
+function renderSections() {
+  const box = $('sections');
+  box.innerHTML = '';
+  for (const s of sections) {
+    if (!s.total) continue;
+    const el = document.createElement('div');
+    el.className = 'sec' + (s.recorded === s.total ? ' done' : '');
+    el.dataset.i = s.index;
+    el.title = s.direction;
+    el.innerHTML = `<span class="e"></span><span class="t"></span><span class="n">${s.recorded}/${s.total}</span>
+      <div class="bar"><div style="width:${s.recorded / s.total * 100}%"></div></div>`;
+    el.querySelector('.e').textContent = s.emoji;
+    el.querySelector('.t').textContent = s.label;
+    el.onclick = () => {  // first unrecorded line in the section, else its first line
+      if (recording) return;
+      const lines = prompts.map((q, i) => [q, i]).filter(([q]) => q.section === s.index);
+      idx = (lines.find(([q]) => q.duration == null) || lines[0])[1];
+      hideMsg(); render();
+    };
+    box.appendChild(el);
+  }
+}
+
+function micLabel() { const o = $('mic').selectedOptions[0]; return o ? o.textContent : ''; }
+
+// Mixing mics hurts the clone, so flag a mic that differs from the one most takes used
+function checkMic() {
+  const w = $('micwarn');
+  const current = micLabel();
+  if (!mainMic || mainMic.takes < 5 || !current || current === mainMic.label) { w.hidden = true; return; }
+  w.hidden = false;
+  w.textContent = `⚠️ ${mainMic.takes} of your takes were recorded with "${mainMic.label}", but "${current}" is selected. ` +
+    `Switch back unless you're starting over with a new mic. Mixing mics makes the clone worse.`;
+}
+
+function showMsg(kind, html) { const m = $('msg'); m.className = `msg show ${kind}`; m.innerHTML = html; }
+function hideMsg() { $('msg').className = 'msg'; }
+
+// ---------- microphone ----------
+async function enableMic(deviceId) {
+  if (stream) stream.getTracks().forEach(t => t.stop());
+  stream = await navigator.mediaDevices.getUserMedia({
+    audio: {
+      deviceId: deviceId ? { exact: deviceId } : undefined,
+      channelCount: 1,
+      // Browser "enhancements" smear the voice; we want the raw signal for training.
+      echoCancellation: false, noiseSuppression: false, autoGainControl: false,
+    },
+  });
+  if (!ctx) {
+    ctx = new AudioContext();
+    const url = URL.createObjectURL(new Blob([WORKLET], { type: 'application/javascript' }));
+    await ctx.audioWorklet.addModule(url);
+    tap = new AudioWorkletNode(ctx, 'tap');
+    tap.port.onmessage = onAudio;
+    const mute = ctx.createGain();
+    mute.gain.value = 0;
+    tap.connect(mute).connect(ctx.destination);
+    requestAnimationFrame(drawMeter);
+  }
+  if (ctx.state === 'suspended') await ctx.resume();
+  if (source) source.disconnect();
+  source = ctx.createMediaStreamSource(stream);
+  source.connect(tap);
+
+  const current = stream.getAudioTracks()[0].getSettings().deviceId;
+  const devices = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === 'audioinput');
+  $('mic').innerHTML = devices.map(d =>
+    `<option value="${d.deviceId}" ${d.deviceId === current ? 'selected' : ''}>${d.label || 'Microphone'}</option>`).join('');
+  try { localStorage.setItem('mic', current); } catch (e) {}
+  checkMic();
+}
+
+function onAudio(e) {
+  const buf = e.data;
+  let pk = 0;
+  for (let i = 0; i < buf.length; i++) { const a = Math.abs(buf[i]); if (a > pk) pk = a; }
+  peakHold = Math.max(pk, peakHold);
+  if (recording) chunks.push(buf);
+}
+
+function drawMeter() {
+  const db = peakHold > 0 ? 20 * Math.log10(peakHold) : -Infinity;
+  const pct = Math.max(0, Math.min(100, (db + 60) / 60 * 100));
+  $('level').style.width = pct + '%';
+  $('level').style.background = db > -3 ? 'var(--rec)' : db > -10 ? 'var(--warn)' : 'var(--ok)';
+  $('peak').textContent = isFinite(db) ? `${db.toFixed(0)} dB` : '-∞ dB';
+  peakHold *= 0.9;
+  requestAnimationFrame(drawMeter);
+}
+
+// ---------- recording ----------
+function startRecording() {
+  if (saving || !prompts[idx]) return;
+  player.pause();
+  stopGuide();  // through speakers it would end up in the take
+  hideMsg();
+  chunks = [];
+  recording = true;
+  recStartedAt = performance.now();
+  const sec = sections[prompts[idx].section];
+  const free = sec.free || sec.sing;  // long takes are split into pieces
+  timerHandle = setInterval(() => {
+    const t = (performance.now() - recStartedAt) / 1000;
+    const timer = $('timer');
+    timer.textContent = t.toFixed(1) + ' s' + (free ? `  (${sec.sing ? 'sing' : 'talk'} as long as you like)` : '');
+    timer.className = free ? '' : t > MAX_TAKE ? 'over' : t > LONG_TAKE ? 'long' : '';
+  }, 100);
+  render();
+}
+
+async function stopRecording() {
+  recording = false;
+  clearInterval(timerHandle);
+  $('timer').textContent = '';
+  $('timer').className = '';
+  const sr = ctx.sampleRate;
+  const total = chunks.reduce((n, c) => n + c.length, 0);
+  const all = new Float32Array(total);
+  let off = 0;
+  for (const c of chunks) { all.set(c, off); off += c.length; }
+  const pcm = all.subarray(Math.min(total, Math.floor(DROP_HEAD * sr)));
+  if (pcm.length < sr * 0.5) {
+    showMsg('err', 'That was too short. Hold the recording for the whole line.');
+    render();
+    return;
+  }
+
+  saving = true;
+  render();
+  const p = prompts[idx];
+  try {
+    const res = await fetch(`/api/save?id=${p.id}`, { method: 'POST', body: encodeWav(pcm, sr),
+                                                      headers: { 'X-Mic': encodeURIComponent(micLabel()) } });
+    const out = await res.json();
+    if (!res.ok) throw new Error(out.error || 'Save failed');
+    p.duration = out.duration;
+    saving = false;
+    sessionSeconds += out.duration;
+    $('session').textContent = (sessionSeconds / 60).toFixed(1);
+    await loadState(false);
+    if (out.warnings.length) {
+      showMsg('warn', out.warnings.join('<br>') + '<br><small>Saved anyway. Press Space to redo it, or → to keep it and move on.</small>');
+    } else {
+      const next = prompts.findIndex((q, i) => i > idx && q.duration == null);
+      if (next !== -1) idx = next;
+      if (performance.now() >= nextBreak) {
+        nextBreak = performance.now() + BREAK_EVERY;
+        showMsg('info', `☕ You've been at it for a while (${(sessionSeconds / 60).toFixed(0)} min recorded this session). ` +
+          'Take 5 minutes: water, stretch, rest your voice. A tired voice drifts, and the clone will copy that.');
+      } else if (out.pieces > 1) {
+        showMsg('info', `Long answer saved as ${out.pieces} pieces for training. Nice.`);
+      }
+      render();
+    }
+  } catch (err) {
+    saving = false;
+    showMsg('err', err.message);
+    render();
+  }
+}
+
+function encodeWav(samples, sr) {
+  const buf = new ArrayBuffer(44 + samples.length * 2);
+  const v = new DataView(buf);
+  const str = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+  str(0, 'RIFF'); v.setUint32(4, 36 + samples.length * 2, true); str(8, 'WAVE');
+  str(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true);
+  str(36, 'data'); v.setUint32(40, samples.length * 2, true);
+  for (let i = 0; i < samples.length; i++) {
+    const s = Math.max(-1, Math.min(1, samples[i]));
+    v.setInt16(44 + i * 2, s < 0 ? s * 0x8000 : s * 0x7fff, true);
+  }
+  return new Blob([buf], { type: 'audio/wav' });
+}
+
+// ---------- actions ----------
+function toggleRecord() { recording ? stopRecording() : startRecording(); }
+function go(delta) { if (recording) return; idx = Math.max(0, Math.min(prompts.length - 1, idx + delta)); hideMsg(); render(); }
+function play() {
+  const p = prompts[idx];
+  if (!p || p.duration == null || recording) return;
+  player.src = `/api/audio?id=${p.id}&t=${Date.now()}`;
+  player.play();
+}
+function nextMissing() {
+  if (recording) return;
+  const n = prompts.findIndex((q, i) => i > idx && q.duration == null);
+  const wrap = prompts.findIndex(q => q.duration == null);
+  if (n !== -1 || wrap !== -1) { idx = n !== -1 ? n : wrap; hideMsg(); render(); }
+}
+// ---------- singing guide ----------
+// Plays a line's {notes} as soft tones, so you know what to sing. Held notes ring longer.
+let guideNodes = [];
+function noteHz(name) {
+  const m = /^([A-Ga-g])([#b]?)(-?\d)$/.exec(name);
+  if (!m) return null;
+  const semis = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }[m[1].toUpperCase()] + (m[2] === '#') - (m[2] === 'b');
+  return 440 * 2 ** ((semis + 12 * (+m[3] + 1) - 69) / 12);
+}
+function stopGuide() {
+  guideNodes.forEach(n => { try { n.stop(); } catch (e) {} });
+  guideNodes = [];
+}
+function guide() {
+  const p = prompts[idx];
+  if (!ctx || !p || !p.notes.length || recording) return;
+  stopGuide();
+  const each = p.notes.length === 1 ? 2.5 : 0.55;
+  let t = ctx.currentTime + 0.05;
+  for (const name of p.notes) {
+    const hz = noteHz(name);
+    if (hz) {
+      for (const [mult, level] of [[1, 0.22], [2, 0.06], [3, 0.03]]) {  // a few harmonics, so low notes are audible
+        const osc = ctx.createOscillator(), env = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = hz * mult;
+        env.gain.setValueAtTime(0, t);
+        env.gain.linearRampToValueAtTime(level, t + 0.03);
+        env.gain.setValueAtTime(level, t + each - 0.12);
+        env.gain.linearRampToValueAtTime(0, t + each - 0.02);
+        osc.connect(env).connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + each);
+        guideNodes.push(osc);
+      }
+    }
+    t += each;
+  }
+}
+
+async function del() {
+  const p = prompts[idx];
+  if (!p || p.duration == null || recording) return;
+  await fetch(`/api/delete?id=${p.id}`, { method: 'POST' });
+  await loadState(false);
+}
+
+$('enableBtn').onclick = async () => {
+  try {
+    let saved = null;
+    try { saved = localStorage.getItem('mic'); } catch (e) {}
+    try { await enableMic(saved); } catch (e) { await enableMic(null); }
+    $('enable').hidden = true;
+    $('studio').hidden = false;
+    nextBreak = performance.now() + BREAK_EVERY;
+  } catch (err) {
+    alert('Could not open the microphone: ' + err.message);
+  }
+};
+$('mic').onchange = (e) => enableMic(e.target.value);
+$('recBtn').onclick = toggleRecord;
+$('prev').onclick = () => go(-1);
+$('next').onclick = () => go(1);
+$('play').onclick = play;
+$('skip').onclick = nextMissing;
+$('del').onclick = del;
+$('guide').onclick = guide;
+
+document.addEventListener('keydown', (e) => {
+  if ($('studio').hidden || e.target.tagName === 'SELECT' || e.repeat) return;
+  if (e.code === 'Space') { e.preventDefault(); toggleRecord(); }
+  else if (e.key === 'ArrowRight') go(1);
+  else if (e.key === 'ArrowLeft') go(-1);
+  else if (e.key === 'p' || e.key === 'P') play();
+  else if (e.key === 'n' || e.key === 'N') nextMissing();
+  else if (e.key === 'g' || e.key === 'G') guide();
+});
+// Buttons keep focus after a click; stop Space from also "clicking" them.
+document.querySelectorAll('button').forEach(b => b.addEventListener('keyup', e => { if (e.code === 'Space') e.preventDefault(); }));
+document.querySelectorAll('button').forEach(b => b.addEventListener('keydown', e => { if (e.code === 'Space') e.preventDefault(); }));
+
+loadState(true);
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+# Your voice and your recordings never go into Git.
+dataset/
+dataset_*/
+voices/
+training/
+outputs/
+
+# Downloaded, not ours to ship.
+pretrained/
+Qwen3-TTS/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Audio and model files anywhere else, just in case.
+*.wav
+*.mp3
+*.flac
+*.safetensors
+*.pt
+*.pth
+*.bin
+*.onnx

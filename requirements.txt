@@ -1,0 +1,10 @@
+# Install PyTorch (CUDA build) and Qwen3-TTS first: see "Setup" in the README.
+# Qwen3-TTS brings transformers, accelerate, gradio, librosa, torchaudio and onnxruntime with it.
+# These are the versions this was built and run with.
+numpy==2.5.4
+soundfile==0.14.0
+soxr==1.1.0
+sounddevice==0.5.6
+psutil==7.2.2
+jiwer==4.0.0
+peft==0.21.2

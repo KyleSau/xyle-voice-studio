@@ -1,0 +1,67 @@
+# Words that trip voice clones up: jargon, acronyms, numbers, names.
+# Numbers are written the way you'd type them. Say them however you naturally would.
+
+## 🧑‍💻 | Dev talk | Casual, like explaining to a coworker
+I pushed the fix to GitHub, but the CI pipeline is still failing.
+Can you send me the API key? The one in the dot env file.
+It returns JSON, so you'll have to parse it before you can use it.
+I think it's a CORS issue. The browser's blocking the request.
+Just run npm install and then npm run dev, and it should start on localhost.
+The query's slow because there's no index on that column in the SQL table.
+I'm getting a four oh four on that endpoint. Did the URL change?
+The model runs on the GPU, but it's running out of VRAM.
+Let me SSH into the server and check the logs.
+We should probably containerize this with Docker before we deploy it.
+I rewrote the whole thing in TypeScript, and honestly it's way easier to maintain now.
+Make sure you pull the latest changes before you open a PR.
+It's a race condition. Two threads are writing to the same file.
+The regex works, but nobody's going to understand it in six months.
+I'm training it with PyTorch on CUDA, so it's pretty fast.
+Clear your cache and do a hard refresh. That usually fixes it.
+I set up OAuth so people can log in with Google.
+The DNS hasn't propagated yet. Give it like an hour.
+It's an async function, so you have to await it.
+I'm using VS Code with a bunch of extensions, mostly for Python.
+The LLM keeps making stuff up, so I added some guardrails.
+Merge conflicts again. Who touched the config file?
+Let me just comment that out and see if it still crashes.
+The build passes locally but fails on the server. Classic.
+
+## 🔢 | Numbers as you'd type them | Say them the way you naturally would
+It's at 7:30, not 8.
+That'll be $49.99 plus tax.
+I was born in 1998.
+We're about 75% done with it.
+The meeting's on Tuesday, March 3rd.
+It's 3.5 miles from here.
+I got a 92 on the test.
+Turn left in 500 feet.
+We've had over 1,200 people sign up.
+The flight's at 6:45 AM, so I'm leaving at 4.
+It costs like $15 a month.
+Call me at 555-0142.
+My room number is 214.
+It's 72 degrees outside right now.
+Chapter 11, page 304.
+Version 2.1 came out in 2024.
+I need 2 eggs, 1 cup of milk, and about 3 tablespoons of sugar.
+The score was 3 to 1.
+I'll be back on the 15th.
+It runs at 144 frames per second.
+
+## 🏷️ | Names & places | Read naturally
+I've always wanted to visit Tokyo, Seoul, and maybe Reykjavik.
+We drove from Seattle all the way down to San Diego.
+My cousin lives in Worcester, Massachusetts.
+Have you been to Illinois? Or Arkansas?
+I switched from an Nvidia card to an AMD one, then switched back.
+She works at Microsoft, and he's at Google.
+We stopped in Albuquerque on the way to Phoenix.
+I ordered it on Amazon, but it shipped from Ohio.
+They're playing Spotify through a Bluetooth speaker.
+My friend Sean and his sister Siobhan are coming over.
+Grab some Worcestershire sauce while you're at the store.
+I watched it on YouTube, then on Netflix, then on Twitch.
+We're meeting at the Starbucks on Fifth Avenue.
+I've got a Samsung phone and an iPad.
+The conference is in Las Vegas this year, at the Caesars Palace.

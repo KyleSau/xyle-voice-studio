@@ -1,0 +1,131 @@
+# Free talk: the most valuable recordings, because this is where your real rhythm,
+# pauses and filler words come out. DON'T read. Answer the question out loud, the way
+# you'd answer a friend, for as long as you like. Long answers are cut into pieces at
+# natural pauses automatically. Ums, restarts and laughing are all good. Training
+# transcribes these with Whisper, so nothing has to match a script.
+
+## 🎙️ | Free talk | Don't read: answer out loud like you're talking to a friend. 20 seconds to a couple of minutes | free
+What did you do today, from when you woke up until now?
+Describe your setup: your desk, your PC, whatever's around you.
+What's a game you could play forever, and why?
+Explain how to do something you're really good at.
+Tell a funny story from school or work.
+What would you do with a free week and zero responsibilities?
+Describe your favorite food and where you get it.
+What's a movie or show you'd recommend, and why?
+Describe your ideal weekend.
+What's something you changed your mind about recently?
+Give someone directions to your favorite place nearby.
+Talk about a trip you took, or one you want to take.
+What's the best advice anyone's ever given you?
+Walk me through your morning routine.
+Tell me about a time something went really wrong but turned out fine.
+Explain the rules of a game to someone who's never played it.
+What was the last thing that made you laugh really hard?
+Talk about a friend and how you met them.
+If you could master one skill instantly, what would it be?
+Describe what's outside your window right now.
+What do you think about AI and where it's all going?
+What would you buy if you were building a new PC today?
+Explain what you do for work or school.
+What's a hobby you want to get into?
+Tell a story about a pet, yours or someone else's.
+What's something most people don't know about you?
+Describe your favorite place to relax.
+Talk about the music you like and when you listen to it.
+What's the worst thing you've ever bought?
+Explain how to cook something simple.
+Talk about a goal you're working toward.
+Tell me about the last really good day you had.
+How would you plan a road trip?
+Where do you think you'll be five years from now?
+Give a quick review of the last thing you bought.
+Describe a funny moment from a game you played.
+Talk about something that's been on your mind lately.
+Explain something nerdy you know a lot about.
+What's your go-to order at your favorite restaurant, and why?
+Describe the house or neighborhood you grew up in.
+What's a skill you picked up that surprised you?
+Talk about your first job, or your first day somewhere new.
+What's an app or tool you use every day, and how do you use it?
+Describe the last dream you remember.
+What's the most useful thing you've learned from YouTube?
+Talk about a teacher or boss who made a difference for you.
+What's something you're weirdly good at?
+Describe a holiday tradition you have.
+If you had to teach a class on anything, what would it be?
+Talk about a show or game you got way too into.
+Describe your perfect breakfast.
+What's a place you'd never go back to, and why?
+Walk me through how you'd spend a thousand dollars right now.
+Talk about a time you tried something new and it went badly.
+What do you usually do to unwind after a long day?
+Describe a game you used to play as a kid.
+What's a rule you think everyone should follow?
+Talk about something you've been putting off.
+Explain how your favorite gadget works, roughly.
+What's the strangest thing that's happened to you this year?
+Describe your dream car or dream house.
+What's an underrated movie, song, or game?
+Talk about what you'd change if you could redo the last year.
+
+## 🎙️😄 | Free talk: excited | Talk about it with real excitement | free
+Talk about something you're really looking forward to.
+Hype up your team right before a big match.
+You just found out you got the job you wanted. Tell a friend.
+Describe the best moment you've ever had in a game.
+
+## 🎙️😤 | Free talk: rant | Get a little worked up | free
+Rant about something that drives you crazy.
+Your flight just got canceled. Vent about it.
+Complain about the worst customer service you've ever had.
+Talk about a game mechanic or app feature you can't stand.
+
+## 🎙️💛 | Free talk: comforting | Warm and calm | free
+A friend is stressed about an exam tomorrow. Calm them down.
+Someone just told you they had a really bad day. Talk to them.
+Say goodbye like you're ending a long call with a close friend.
+
+## 🎙️ | Open mic | Pick it up and just keep going for 1 to 3 minutes. Wander off topic if you want | free
+Tell your life story so far, the short version.
+Walk through every game you've been really into, from as early as you can remember.
+Explain your whole PC or gaming setup, piece by piece, and why you picked each part.
+Talk through a normal week for you, day by day.
+Describe your hometown to someone who's never been there.
+Tell the full story of the best trip or vacation you've ever had.
+Explain a project you've built, start to finish: the idea, the problems, how it turned out.
+Talk about everything you'd do differently if you were starting high school or college again.
+Describe your dream job, what a day there would look like, and why.
+Go through your favorite movies or shows and why each one stuck with you.
+Talk about the people you're closest to and what makes them great.
+Explain how you'd teach a total beginner to play your favorite game.
+Describe the best meal you've ever had, and the worst.
+Talk about something you learned the hard way.
+Explain how the internet works, as best you can, to a ten-year-old.
+Describe what you'd build if you had unlimited money and time.
+Talk about a time you were really proud of yourself.
+Give your honest review of every phone or computer you've owned.
+Talk through your plans for the next year.
+Describe a regular day at your job or school, from the moment you arrive.
+Tell a long story about something ridiculous that happened with your friends.
+Talk about what you think the world will look like in twenty years.
+Explain how to get good at something you're good at.
+Describe the most stressful day you can remember and how you got through it.
+Talk about your favorite music, artist by artist.
+Go through the apps on your phone's home screen and what you use each one for.
+Talk about food: what you cook, what you order, what you'd never eat.
+Describe your perfect day, from waking up to falling asleep.
+Talk about a skill you want to learn and how you'd go about it.
+Just talk about whatever's on your mind right now.
+
+## 📚 | Read anything | Read something you actually like out loud, naturally, 1 to 3 minutes. Training transcribes it | free
+Read the first page or two of any book you have nearby.
+Read a news article about something that interests you.
+Read a Reddit post and a few of the comments.
+Read the patch notes for a game you play.
+Read a Wikipedia article about something you're into.
+Read a recipe, start to finish.
+Read a few product reviews for something you want to buy.
+Read a short story or a chapter of something.
+Read a tech blog post or a page of documentation.
+Read the description and a few reviews of a game on Steam.

@@ -1,0 +1,235 @@
+# Your original lines, now in sections. Edit freely: lines are recorded in file order,
+# and a line starting with ## starts a new section (emoji | label | direction).
+
+## 💬 | Everyday | Relaxed, like talking to a friend. Your normal voice, nothing performed
+Hey, it's me. I just wanted to check in and see how your week is going so far.
+Honestly, I didn't expect it to be this busy today, but here we are.
+Do you want to grab lunch later, or are you completely swamped with work?
+I'll be there in about ten minutes. Traffic is a little heavier than usual.
+Oh, that's hilarious. I can't believe he actually said that out loud.
+Wait, are you serious? When did that happen?
+No worries at all. Take your time, and let me know when you're ready.
+I think we should probably leave a little earlier, just in case.
+Thanks so much for the help yesterday. I really appreciate it.
+To be fair, I did warn everyone that this might happen.
+Okay, so here's the plan. We meet at the front entrance at seven, and then we head over together.
+Sorry I missed your call. I was in the middle of something and couldn't pick up.
+That sounds great. Count me in.
+Hmm, I'm not sure. Let me think about it and get back to you tomorrow.
+You know what? Let's just do it. Life's too short to keep putting things off.
+I've been meaning to ask you, how did the interview go?
+Can you send me that link again? I think I accidentally deleted the message.
+It's not a big deal, really. We can figure it out as we go.
+I'm running a bit behind, so go ahead and start without me.
+Well, that didn't go the way I planned, but at least we learned something.
+I was going to call you, but then I figured you were probably asleep.
+Let me know if you need anything else. I'm around all afternoon.
+So, what did you end up deciding? Are you taking the job or not?
+I could be wrong, but I'm pretty sure the store closes at nine on weekdays.
+Do me a favor and remind me about this tomorrow morning, okay?
+Yeah, I saw it. It was way better than I expected, to be honest.
+Alright, I'm heading out. Text me when you get home safe.
+We should do this more often. It's been way too long.
+I don't know about you, but I could really use a cup of coffee right now.
+Long story short, we missed the bus and had to walk the whole way.
+Anyway, enough about me. What have you been up to lately?
+If it's okay with you, I'd rather stay in tonight and just relax.
+Just so you know, the parking lot behind the building is closed this week.
+Funny you should mention that, because I was thinking the exact same thing.
+I'm not saying it's a bad idea. I'm just saying we should think it through first.
+
+## ❓ | Questions & reactions | Let questions rise naturally; react like you mean it
+Really? That's amazing news! Congratulations!
+Ugh, my phone died right in the middle of the directions.
+Wow. I honestly don't know what to say.
+Are you kidding me? That's the third time this week!
+Ha! I knew it. I told you so.
+Oh no, I completely forgot about that. I'm so sorry.
+Huh, interesting. I never really thought about it that way.
+Yes! Finally! It took forever, but it's done.
+Hold on a second. Did you just say the meeting was moved to Friday?
+Why does this always happen right before a deadline?
+What would you do if you could take a whole month off?
+Is it just me, or is it really cold in here?
+Which one do you like better, the blue one or the green one?
+How long have you been waiting? I hope not too long.
+Who left the lights on in the garage again?
+Wait, what? Say that again, slowly this time.
+Oh, come on. You can't be serious.
+Seriously? That's all it took? I've been stuck on that for hours.
+Hey, that's actually a really good idea. Why didn't I think of that?
+No way. There's absolutely no way that's true.
+Okay, okay, you win. I'll do the dishes.
+Do you think it'll rain tomorrow, or should we keep the picnic plans?
+Have you ever been to a concert that was so loud your ears rang for days?
+Where did you put the keys? I've looked everywhere.
+When was the last time you did something for the very first time?
+
+## 📖 | Storytelling | Unhurried, like telling someone a story
+The rain had been falling since early morning, and by noon the streets were quiet and gray.
+She opened the old wooden box slowly, unsure of what she might find inside.
+When I was a kid, we used to spend every summer at my grandparents' farm, and I loved every minute of it.
+The train pulled into the station just as the sun began to rise over the hills.
+He paused at the door, took a deep breath, and finally knocked.
+Nobody in the village could remember a winter quite as harsh as that one.
+The lighthouse keeper climbed the spiral stairs every evening, counting each step as he went.
+By the time we reached the top of the mountain, the clouds had cleared and the view was incredible.
+It was the kind of quiet that makes you notice your own heartbeat.
+The letter arrived three weeks late, but its message was worth the wait.
+They walked along the shore in silence, listening to the waves roll in and out.
+At first, the city felt overwhelming, but slowly it started to feel like home.
+The old clock in the hallway struck midnight, and the whole house seemed to hold its breath.
+Somewhere in the distance, a dog barked, and then everything went still again.
+She laughed so hard that she had to sit down on the curb to catch her breath.
+The map was old and faded, but one location had been circled in bright red ink.
+For years, the little bakery on the corner was the heart of the whole neighborhood.
+He had practiced the speech a hundred times, but when he stepped on stage, his mind went completely blank.
+The storm knocked out the power, so we lit candles and told stories until morning.
+Once upon a time, in a kingdom by the sea, there lived a girl who could talk to the wind.
+The detective studied the room carefully. Something was out of place, but what?
+As the plane climbed above the clouds, she finally let herself relax.
+My grandfather always said that the best adventures start with a wrong turn.
+The forest was dark and silent, except for the soft crunch of leaves beneath our feet.
+And just like that, after ten long years, they were finally home.
+
+## 📘 | Explaining | Clear and steady, like walking someone through it
+To reset your password, click the link in the email and follow the instructions on the screen.
+The museum is open from nine in the morning until five in the evening, Tuesday through Sunday.
+Before you begin, make sure all of the parts are laid out and nothing is missing from the box.
+Turn left at the second traffic light, then continue straight for about half a mile.
+Water boils at one hundred degrees Celsius, or two hundred and twelve degrees Fahrenheit, at sea level.
+The project is divided into three phases: planning, development, and testing.
+If you have any questions, feel free to reach out to our support team at any time.
+Preheat the oven to three hundred and fifty degrees, and lightly grease the baking pan.
+Remember to save your work frequently, especially when you're editing large files.
+The forecast calls for scattered showers in the afternoon, with clearing skies by evening.
+Please have your ticket and a valid photo ID ready when you reach the front of the line.
+Our next update will include faster search, a new dark theme, and several bug fixes.
+The library recently added a quiet study area on the second floor, next to the reading room.
+Mix the flour, sugar, and salt together first, then slowly add the melted butter.
+In the event of an emergency, remain calm and follow the posted evacuation routes.
+First, unplug the device. Then hold down the power button for ten seconds before plugging it back in.
+The key to a good presentation is simple: know your audience, and keep it short.
+Most plants need about six hours of sunlight a day, but ferns actually prefer the shade.
+If the light on the front panel is blinking orange, it means the battery needs to be charged.
+Here's a quick tip. If you press control and Z, you can undo your last change.
+
+## 🔢 | Numbers & names (spelled out) | Read naturally
+My flight leaves at six forty-five on Thursday, March twelfth, from gate twenty-three.
+The total comes to forty-seven dollars and ninety-nine cents, including tax.
+You can reach me at five five five, two one eight, three four nine zero.
+The meeting is scheduled for two thirty in the afternoon on October third.
+She was born in nineteen ninety-four and moved to Chicago when she was twelve.
+Our office is at fourteen twenty Maple Avenue, suite three hundred.
+The package weighs about three and a half pounds, and it should arrive in two to four business days.
+We sold over twelve thousand copies in the first month alone.
+The temperature dropped to five degrees below zero overnight.
+Only about one in every ten runners actually finishes the race.
+Doctor Patel will see you now. Please follow me to room number eight.
+Please welcome our next speaker, Professor Maria Gonzalez, from the University of Toronto.
+I spent two weeks in Japan, mostly in Tokyo and Kyoto, with a few days in Osaka.
+The final score was three to two, with the winning goal in the very last minute.
+We're about seventy percent done, so we should wrap things up by the end of next week.
+The population of the city grew from eight hundred thousand to over one point two million.
+Your appointment is confirmed for Monday, the fifteenth, at ten fifteen in the morning.
+The recipe serves four people and takes about forty-five minutes from start to finish.
+I've lived in this apartment for six years, and the rent has gone up every single year.
+Flight two nineteen to Denver is now boarding at gate B seven.
+
+## 💻 | Tech talk | Casual
+I updated the app last night, and now the notifications aren't working at all.
+Can you share your screen? I want to see exactly what error message you're getting.
+The Wi-Fi password is on the sticky note next to the router.
+I think the server went down again. Nobody can log in right now.
+Just restart your computer and try again. That usually fixes it.
+I'm going to record a quick video and upload it to the shared folder.
+Make sure you back up your photos before you reset the phone.
+The new laptop is fast, but the battery life isn't nearly as good as they claimed.
+I set a reminder on my calendar so I don't forget the appointment.
+Artificial intelligence is changing the way people write, code, and even make music.
+My graphics card started making a weird buzzing noise whenever I launch a game.
+The download is almost finished. It says about two minutes remaining.
+Did you get my email? I sent it last night, but it might have gone to your spam folder.
+Can you turn the volume down a little? The speakers are way too loud.
+I finally upgraded my headphones, and the difference is honestly incredible.
+
+## 😄 | Happy | Genuinely happy, not over the top
+This is the best day ever! I can't stop smiling.
+We did it! After all those months of hard work, we actually did it!
+I'm so excited for this trip. I've been counting down the days.
+You have no idea how happy this makes me. Thank you, really.
+Guess what? I got the tickets! Front row seats!
+Oh, I love this song! Turn it up, turn it up!
+That was incredible. Can we do it again?
+Happy birthday! I hope this year brings you everything you've been hoping for.
+
+## 😌 | Calm & serious | Low and steady
+I understand how you feel, and I want you to know that I'm here for you.
+Let's take a moment to slow down and think this through carefully.
+This is important, so please listen closely to what I'm about to say.
+I've thought about it a lot, and I think it's time for a change.
+Take a deep breath in, hold it for a moment, and slowly let it go.
+Whatever happens next, we'll get through it together.
+I want to be honest with you, even if it's not what you want to hear.
+
+## 😞 | Down & frustrated | Let it show, but keep it real
+I really thought it would work out this time. I'm just a little disappointed.
+It's hard to say goodbye, even when you know it's the right thing to do.
+I miss the way things used to be, back when everything felt simpler.
+I've explained this three times already. Why is it still not fixed?
+Seriously, every single time I'm in a hurry, something goes wrong.
+I'm exhausted. I've been up since five, and I still have so much to do.
+Well, that's just great. Now we have to start all over again.
+I'm not angry. I'm just tired of having the same conversation over and over.
+
+## 💭 | Short phrases | Natural, not clipped
+Yes.
+No, thank you.
+Absolutely.
+I'm on my way.
+Good morning!
+See you later.
+Thank you so much.
+Let me check.
+Sounds good to me.
+Not right now, maybe later.
+Excuse me, is this seat taken?
+Nice to meet you.
+Got it, thanks.
+Hang on, one second.
+Good night, sleep well.
+
+## 🔤 | Clear reading | Read naturally, not like a robot
+The birch canoe slid on the smooth planks. Glue the sheet to the dark blue background.
+It's easy to tell the depth of a well. These days a chicken leg is a rare dish.
+Rice is often served in round bowls. The juice of lemons makes fine punch.
+The box was thrown beside the parked truck. The hogs were fed chopped corn and garbage.
+Four hours of steady work faced us. A large size in stockings is hard to sell.
+The boy was there when the sun rose. A rod is used to catch pink salmon.
+The source of the huge river is the clear spring. Kick the ball straight and follow through.
+Help the woman get back to her feet. A pot of tea helps to pass the evening.
+Smoky fires lack flame and heat. The soft cushion broke the man's fall.
+The salt breeze came across from the sea. The girl at the booth sold fifty bonds.
+The small pup gnawed a hole in the sock. The fish twisted and turned on the bent hook.
+Press the pants and sew a button on the vest. The swan dive was far short of perfect.
+The beauty of the view stunned the young boy. Two blue fish swam in the tank.
+Her purse was full of useless trash. The colt reared and threw the tall rider.
+It snowed, rained, and hailed the same morning. Read verse out loud for pleasure.
+
+## 📜 | Longer passages | Natural flow; breathe where you normally would
+When people ask me what I do for fun, I usually say I like to cook. There's something relaxing about chopping vegetables, putting on some music, and slowly turning a pile of ingredients into a real meal.
+I've always believed that the best way to learn something new is to just start. You'll make mistakes, of course, but every mistake teaches you something you couldn't have learned by reading about it.
+Good morning, everyone, and thank you for joining today. We have a lot to cover, so let's start with a quick update on where things stand, and then we'll open it up for questions.
+If you've never been to the coast in the fall, you should really try it. The crowds are gone, the air is crisp, and the sunsets are some of the most beautiful you'll ever see.
+The thing about long road trips is that the destination almost doesn't matter. It's the gas station snacks, the terrible radio stations, and the conversations that happen somewhere in the middle of nowhere.
+Welcome back to the channel. In today's video, I'm going to walk you through the whole setup, step by step, so you can follow along at home.
+I know it's been a while since we last talked, and I'm sorry about that. Things got really busy, but I've been thinking about you, and I'd love to catch up soon.
+Hi, you've reached my voicemail. I can't come to the phone right now, but if you leave your name, number, and a short message, I'll get back to you as soon as I can.
+So here's what happened. I was halfway to work when I realized I'd left my laptop at home, so I had to turn around, and of course I hit every single red light on the way back.
+One of my favorite things in the world is that first sip of coffee in the morning, before anyone else is awake, when the house is completely quiet and the day hasn't started yet.
+Look, I'm not going to pretend this is easy. It's going to take time, and there will be days when it feels like nothing is working. But if we stick with it, I really think we can pull this off.
+The best advice I ever got was surprisingly simple. Don't compare your beginning to someone else's middle. Everyone starts somewhere, and most people are figuring it out as they go.
+Okay, quick update. The first part of the project is finished, the second part is about halfway done, and the third part, well, we haven't really started that one yet.
+Last weekend we finally tried that new restaurant downtown. The food was great, the service was a little slow, and the dessert was honestly worth the trip all by itself.
+If I could give my younger self one piece of advice, it would be to worry less. Most of the things I stressed about never actually happened, and the ones that did were never as bad as I imagined.
+Thanks for listening, everyone. If you enjoyed this, please share it with a friend, and I'll see you next time.

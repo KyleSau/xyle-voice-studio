@@ -1,0 +1,62 @@
+# Same words, different feelings. This teaches the model how YOUR voice changes with emotion,
+# separately from what's being said. Check the label above each line before you read it.
+
+## 😐 | Same words: neutral | Plain and normal, no particular feeling
+I can't believe you actually did that.
+So that's it? We're just done now?
+Okay, I guess we're doing this today.
+You really didn't have to do that.
+Well, that went exactly how I expected.
+I'll be there in five minutes.
+Wait, you're telling me it was here the whole time?
+Yeah, I heard you the first time.
+
+## 😄 | Same words: happy | Pleased and upbeat
+I can't believe you actually did that.
+So that's it? We're just done now?
+Okay, I guess we're doing this today.
+You really didn't have to do that.
+Well, that went exactly how I expected.
+I'll be there in five minutes.
+Wait, you're telling me it was here the whole time?
+Yeah, I heard you the first time.
+
+## 😤 | Same words: annoyed | Irritated
+I can't believe you actually did that.
+So that's it? We're just done now?
+Okay, I guess we're doing this today.
+You really didn't have to do that.
+Well, that went exactly how I expected.
+I'll be there in five minutes.
+Wait, you're telling me it was here the whole time?
+Yeah, I heard you the first time.
+
+## 😢 | Same words: sad | Down and quiet
+I can't believe you actually did that.
+So that's it? We're just done now?
+Okay, I guess we're doing this today.
+You really didn't have to do that.
+Well, that went exactly how I expected.
+I'll be there in five minutes.
+Wait, you're telling me it was here the whole time?
+Yeah, I heard you the first time.
+
+## 😲 | Same words: surprised | Caught off guard
+I can't believe you actually did that.
+So that's it? We're just done now?
+Okay, I guess we're doing this today.
+You really didn't have to do that.
+Well, that went exactly how I expected.
+I'll be there in five minutes.
+Wait, you're telling me it was here the whole time?
+Yeah, I heard you the first time.
+
+## 😏 | Same words: sarcastic | Dry, deadpan
+I can't believe you actually did that.
+So that's it? We're just done now?
+Okay, I guess we're doing this today.
+You really didn't have to do that.
+Well, that went exactly how I expected.
+I'll be there in five minutes.
+Wait, you're telling me it was here the whole time?
+Yeah, I heard you the first time.
